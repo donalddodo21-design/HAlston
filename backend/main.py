@@ -1,26 +1,39 @@
 import os
+import sys
+
+# Ensure sibling modules (routers, services, schemas, models) resolve cleanly on serverless hosts
+_BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import IntegrityError
 from database import engine, Base, SessionLocal
 from config import NLP_PROVIDER
 from models import Property
 from seed import seed_db
 from routers import requests, properties, reservations, parse, concierge, partners, admin
 
-# Ensure all SQLAlchemy tables exist on startup
-Base.metadata.create_all(bind=engine)
 
-# Auto-seed initial Abuja showcase inventory if running against a fresh empty database
-_db = SessionLocal()
-try:
-    if _db.query(Property).count() == 0:
-        seed_db(reset=False)
-finally:
-    _db.close()
+def _ensure_initialized() -> None:
+    """Create tables and auto-seed Abuja inventory once on a fresh database."""
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        if db.query(Property).count() == 0:
+            seed_db(reset=False)
+    except IntegrityError:
+        db.rollback()
+    finally:
+        db.close()
+
+
+_ensure_initialized()
 
 app = FastAPI(title="Halston API", version="1.0.0")
 
-# Configure CORS for local development + deployed frontend origins
+# Configure CORS for local development + deployed Vercel / custom origins
 _extra_origins = [
     o.strip()
     for o in os.getenv("CORS_ORIGINS", "").split(",")
@@ -51,6 +64,11 @@ app.include_router(reservations.router, prefix="/api", tags=["Reservations"])
 app.include_router(concierge.router, prefix="/api", tags=["Concierge"])
 app.include_router(partners.router, prefix="/api", tags=["Property Partners"])
 app.include_router(admin.router, prefix="/api", tags=["Admin & Agent Control Room"])
+
+
+@app.get("/")
+def root():
+    return {"service": "Halston API", "status": "healthy", "docs": "/docs"}
 
 
 @app.get("/health")

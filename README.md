@@ -32,8 +32,12 @@ npm run dev
 - **Admin & Agent Control Room:** `http://localhost:5173/?admin=1` (Default local PIN: `HALSTON-ADMIN`)
 - **API Docs:** `http://localhost:8000/docs`
 
-## Live Demo Deployment (Free Tier)
-1. **Backend (Render):** Connect this GitHub repository on [render.com](https://render.com) using `render.yaml` (`rootDir: backend`, auto-seeds 11 verified Abuja residences on first boot). Copy your live backend URL (e.g. `https://halston-api.onrender.com`).
-2. **Frontend (Vercel):** Import this GitHub repository on [vercel.com](https://vercel.com), set **Root Directory** to `frontend`, and add one environment variable:
-   - `VITE_API_BASE` = `https://halston-api.onrender.com/api`
-3. Deploy and share the live link with partners!
+## Live Demo Deployment (100% Free — No Dollar Card Needed)
+Both backend and frontend deploy free on [Vercel](https://vercel.com) with GitHub sign-in only (no credit/debit card required):
+
+1. **Backend Project on Vercel:** Import this repo → set **Root Directory** to `backend` → Vercel detects FastAPI (`main.py` + `requirements.txt`) automatically. Copy the live URL (e.g. `https://halston-api.vercel.app`).
+2. **Frontend Project on Vercel:** Import the same repo again → set **Root Directory** to `frontend` → add one environment variable:
+   - `VITE_API_BASE` = `https://halston-api.vercel.app/api`
+3. Click **Deploy** and share the live link with partners!
+
+*(Optional: For permanent cloud database persistence across serverless restarts, attach a free [Neon](https://neon.tech) or [Supabase](https://supabase.com) Postgres URL as `DATABASE_URL` on the backend project — also no card required.)*
