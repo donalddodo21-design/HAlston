@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#051170"/>
+  <rect x="48" y="48" width="1104" height="534" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+  <g transform="translate(96, 108) scale(1.25)">
+    <path d="M15 24 C24 10, 48 6, 54 14 C57 19, 44 43, 28 73 C25 79, 21 84, 18 85" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 54 C38 45, 76 38, 108 16 C115 11, 118 11, 114 19 C103 40, 84 64, 67 84" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="96" cy="76" r="3.4" fill="#FFFFFF"/>
+  </g>
+  <text x="96" y="340" fill="#FFFFFF" font-family="Georgia, serif" font-size="76" font-weight="500">Don’t search. Tell Halston.</text>
+  <text x="96" y="410" fill="#D5DCF0" font-family="system-ui, sans-serif" font-size="28">Physically verified short-stay residences across Abuja, Nigeria.</text>
+  <text x="96" y="530" fill="#D5DCF0" font-family="system-ui, sans-serif" font-size="20">Abuja, FCT   |   +234 913 390 8617</text>
+</svg>

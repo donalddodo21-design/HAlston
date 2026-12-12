@@ -1,0 +1,51 @@
+{
+    "request_id": "d290f1ee-6c54-4b01-90e6-d701748f0851",
+    "status": "matched",
+    "matches": [
+      {
+        "property_id": "b1000000-0000-0000-0000-000000000001",
+        "category": "best_match",
+        "score": 91.5,
+        "title": "The Jahi Horizon 2-Bedroom",
+        "district": "jahi",
+        "bedrooms": 2,
+        "max_guests": 4,
+        "nightly_price": 120000,
+        "cover_image_url": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+        "avg_rating": 5.0,
+        "review_count": 1,
+        "amenities_matched": ["parking", "reliable_power"],
+        "amenities_missing": ["pool"]
+      },
+      {
+        "property_id": "b2000000-0000-0000-0000-000000000002",
+        "category": "strong_match",
+        "score": 84.0,
+        "title": "Wuse 2 Oasis - 3BR Premium",
+        "district": "wuse 2",
+        "bedrooms": 3,
+        "max_guests": 6,
+        "nightly_price": 250000,
+        "cover_image_url": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9",
+        "avg_rating": 4.0,
+        "review_count": 1,
+        "amenities_matched": ["pool", "parking", "reliable_power"],
+        "amenities_missing": []
+      },
+      {
+        "property_id": "b5000000-0000-0000-0000-000000000005",
+        "category": "budget_match",
+        "score": 72.0,
+        "title": "Lakeside 2BR Jabi",
+        "district": "jabi",
+        "bedrooms": 2,
+        "max_guests": 4,
+        "nightly_price": 95000,
+        "cover_image_url": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2",
+        "avg_rating": 4.5,
+        "review_count": 2,
+        "amenities_matched": ["parking"],
+        "amenities_missing": ["pool", "reliable_power"]
+      }
+    ]
+  }

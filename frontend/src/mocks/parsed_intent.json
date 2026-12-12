@@ -1,0 +1,31 @@
+{
+  "location": {
+    "preferred": ["Jahi"],
+    "alternatives": []
+  },
+  "property_type": "apartment",
+  "bedrooms": 2,
+  "guests": 4,
+  "dates": {
+    "check_in": "2026-09-18",
+    "check_out": "2026-09-20",
+    "raw_input": "this weekend"
+  },
+  "budget": {
+    "amount": 150000,
+    "currency": "NGN",
+    "period": "per_night"
+  },
+  "amenities": {
+    "required": ["parking"],
+    "preferred": []
+  },
+  "utilities": {
+    "required": ["reliable_power"]
+  },
+  "preferences": [],
+  "special_requests": [],
+  "confidence": {
+    "dates": "high"
+  }
+}
